@@ -5,7 +5,9 @@
 import React from 'react';
 import JsxDevRuntime from 'react/jsx-dev-runtime';
 import JsxRuntime from 'react/jsx-runtime';
-import { AppState } from 'react-native';
+import { AppState, Dimensions } from 'react-native';
+import { reactNativeSurfaceVisibility } from 'hyperion-react-native/surface-visibility';
+import { createNativeVisibilityEnvironment } from 'hyperion-react-native/native-visibility';
 import { reactNativeAppLifecycle } from 'hyperion-react-native/app-lifecycle';
 import { reactNativeAppStateEvents } from 'hyperion-react-native/app-state-events';
 import { reactNativeDeepLinks } from 'hyperion-react-native/deep-links';
@@ -29,6 +31,18 @@ export const AUTO_LOGGING_CONFIG = Object.freeze({
   channel: AUTO_LOGGING_CHANNEL,
   plugins: Object.freeze([
     reactNativeSurfaces(),
+    reactNativeSurfaceVisibility({
+      environment: createNativeVisibilityEnvironment({
+        getRootBounds: () => ({ x: 0, y: 0, ...Dimensions.get('window') }),
+        subscribeRootBounds: (invalidate) => {
+          const subscription = Dimensions.addEventListener(
+            'change',
+            invalidate
+          );
+          return () => subscription.remove();
+        },
+      }),
+    }),
     reactNativeUIEvents({
       ReactModule: React,
       JSXRuntimeModule: JsxRuntime,

@@ -44,6 +44,7 @@ function record<EventName extends EventType>(
 export const DEBUG_EVENT_TYPES: readonly EventType[] = Object.freeze([
   'al_ui_event',
   'al_surface_mutation_event',
+  'al_surface_visibility_event',
   'al_heartbeat_event',
   'al_app_state_event',
   'al_screen_transition_event',

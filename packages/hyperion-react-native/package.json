@@ -106,7 +106,8 @@
     "start": "npm run watch",
     "test": "npm run build && jest",
     "benchmark:runtime": "HYPERION_RUNTIME_BENCHMARK=1 node --expose-gc ../../node_modules/jest/bin/jest.js --watchman=false --runInBand --coverage=false --runTestsByPath test/RuntimeBenchmark.test.ts",
-    "benchmark:visibility": "HYPERION_RUNTIME_BENCHMARK=1 node --expose-gc ../../node_modules/jest/bin/jest.js --watchman=false --runInBand --coverage=false --runTestsByPath test/VisibilityBenchmark.test.ts"
+    "benchmark:visibility": "HYPERION_RUNTIME_BENCHMARK=1 node --expose-gc ../../node_modules/jest/bin/jest.js --watchman=false --runInBand --coverage=false --runTestsByPath test/VisibilityBenchmark.test.ts",
+    "benchmark:visibility:hermes": "node benchmark/run-visibility-hermes.cjs"
   },
   "workspaces": [
     "../hyperion-autologging",

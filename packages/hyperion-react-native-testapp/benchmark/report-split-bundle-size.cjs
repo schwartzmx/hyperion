@@ -29,6 +29,7 @@ const hermesCompiler = path.join(
 
 const pluginMarkers = Object.freeze({
   surfaces: 'react-native-surfaces',
+  'surface-visibility': 'react-native-surface-visibility',
   'ui-events': 'react-native-ui-events',
   'app-lifecycle': 'react-native-app-lifecycle',
   heartbeat: 'react-native-heartbeat',
@@ -43,6 +44,16 @@ const profiles = [
   { name: 'baseline', modules: [], markers: [] },
   { name: 'runtime', modules: ['runtime'], markers: [] },
   { name: 'surfaces', modules: ['runtime', 'surfaces'], markers: ['surfaces'] },
+  {
+    name: 'surface-visibility',
+    modules: [
+      'runtime',
+      'surface-visibility',
+      'native-visibility',
+      'visibility-viewport',
+    ],
+    markers: ['surface-visibility'],
+  },
   {
     name: 'ui-events',
     modules: ['runtime', 'ui-events'],
@@ -94,6 +105,9 @@ const profiles = [
     modules: [
       'runtime',
       'surfaces',
+      'surface-visibility',
+      'native-visibility',
+      'visibility-viewport',
       'ui-events',
       'app-lifecycle',
       'heartbeat',
@@ -165,9 +179,13 @@ function bundleProfile(profile) {
     metroPath,
   ]);
   const bundleSource = fs.readFileSync(metroPath, 'utf8');
+  const implementationSource = bundleSource.replace(
+    /dependencies:\s*\[[^\]]*\]/g,
+    ''
+  );
   const expectedMarkers = new Set(profile.markers);
   for (const [name, marker] of Object.entries(pluginMarkers)) {
-    const included = bundleSource.includes(marker);
+    const included = implementationSource.includes(marker);
     if (included !== expectedMarkers.has(name)) {
       throw new Error(
         `${profile.name} ${

@@ -21,6 +21,7 @@ type EventFilter = EventType | 'all';
 const EVENT_LABELS: Readonly<Record<EventType, string>> = {
   al_ui_event: 'UI',
   al_surface_mutation_event: 'Surface',
+  al_surface_visibility_event: 'Visibility',
   al_heartbeat_event: 'Heartbeat',
   al_app_state_event: 'App state',
   al_screen_transition_event: 'Screen',

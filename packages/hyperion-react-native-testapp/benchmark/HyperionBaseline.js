@@ -23,6 +23,19 @@ function plugin(name) {
 }
 
 export const reactNativeSurfaces = () => plugin('surfaces');
+export const reactNativeSurfaceVisibility = () => plugin('visibility');
+export const createNativeVisibilityEnvironment = () => ({});
+export function useALSurfaceVisibilityTarget() {
+  return { ref: () => undefined, onLayout: () => undefined };
+}
+export function useALVisibilityViewport() {
+  return {
+    ref: () => undefined,
+    onLayout: () => undefined,
+    onScroll: () => undefined,
+    viewport: {},
+  };
+}
 export const reactNativeUIEvents = () => plugin('ui');
 export const reactNativeAppLifecycle = () => plugin('lifecycle');
 export const reactNativeHeartbeat = () => plugin('heartbeat');

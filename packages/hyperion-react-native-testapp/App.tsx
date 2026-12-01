@@ -32,6 +32,11 @@ import {
   setCurrentScreen,
 } from 'hyperion-react-native/screens';
 import { useALListViewability } from 'hyperion-react-native/list-impressions';
+import { useALSurfaceVisibilityTarget } from 'hyperion-react-native/surface-visibility';
+import {
+  useALVisibilityViewport,
+  type ALVisibilityViewport,
+} from 'hyperion-react-native/visibility-viewport';
 import { AutoLoggingInspector, SurfaceTreeInspector } from './DebugInspector';
 import { useDebugEvents } from './EventStore';
 
@@ -161,6 +166,93 @@ function ThrowingFixture(): never {
   throw new TypeError('raw fixture render error');
 }
 
+function VisibilityCard({
+  viewport,
+}: {
+  viewport: ALVisibilityViewport;
+}): React.JSX.Element {
+  const target = useALSurfaceVisibilityTarget({ viewports: [viewport] });
+  return (
+    <View
+      ref={target.ref}
+      onLayout={target.onLayout}
+      collapsable={false}
+      style={{ height: 140, backgroundColor: '#d8ecff', padding: 12 }}
+    >
+      <Text>
+        Observed card: scroll across the viewport edge and 50% threshold.
+      </Text>
+    </View>
+  );
+}
+
+function VisibilityFixture(): React.JSX.Element {
+  const viewport = useALVisibilityViewport<View>();
+  const [enabled, setEnabled] = useState(true);
+  const [mounted, setMounted] = useState(true);
+  const [mutations, setMutations] = useState(true);
+  const events = useDebugEvents().filter(
+    (entry) => entry.eventType === 'al_surface_visibility_event'
+  );
+  return (
+    <View style={styles.section}>
+      <Text style={styles.heading}>Surface visibility</Text>
+      <Text testID="visibility-event-count">
+        Visibility events: {events.length}
+      </Text>
+      <Button
+        title={enabled ? 'Disable visibility' : 'Enable visibility'}
+        onPress={() => setEnabled((value) => !value)}
+      />
+      <Button
+        title={mounted ? 'Unmount visibility card' : 'Mount visibility card'}
+        onPress={() => setMounted((value) => !value)}
+      />
+      <Button
+        title={
+          mutations
+            ? 'Disable visibility mount events'
+            : 'Enable visibility mount events'
+        }
+        onPress={() => setMutations((value) => !value)}
+      />
+      <View
+        ref={viewport.ref}
+        onLayout={viewport.onLayout}
+        collapsable={false}
+        style={{ height: 180 }}
+      >
+        <ScrollView
+          onScroll={viewport.onScroll}
+          scrollEventThrottle={16}
+          style={{ height: 180 }}
+          testID="visibility-scroll"
+        >
+          <View style={{ height: 140 }}>
+            <Text>Scroll down to reveal the card.</Text>
+          </View>
+          {mounted && (
+            <ALSurface
+              name="visibility_card"
+              trackMount={mutations}
+              capability={{ trackVisibilityThreshold: enabled ? 0.5 : 0 }}
+            >
+              <VisibilityCard viewport={viewport.viewport} />
+            </ALSurface>
+          )}
+          <View style={{ height: 200 }}>
+            <Text>Scroll back to hide it.</Text>
+          </View>
+        </ScrollView>
+      </View>
+      <Text>
+        Inspect al_surface_visibility_event in the event explorer. Background
+        pauses measurement; it does not fabricate hidden events.
+      </Text>
+    </View>
+  );
+}
+
 function FixtureContent(): React.JSX.Element {
   const [showDetails, setShowDetails] = useState(true);
   const [handlerEnabled, setHandlerEnabled] = useState(true);
@@ -199,6 +291,7 @@ function FixtureContent(): React.JSX.Element {
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <Text style={styles.title}>React Native AutoLogging fixture</Text>
+      <VisibilityFixture />
       <Text testID="screen-state">
         Screen: {getCurrentScreen()?.name ?? 'uninitialized'}
       </Text>
