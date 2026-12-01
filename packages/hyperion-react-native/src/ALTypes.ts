@@ -9,6 +9,10 @@ import type {
   ALTransportEnvelope as SharedALTransportEnvelope,
 } from 'hyperion-autologging/src/ALCommonTypes';
 import type { ALHeartbeatType } from 'hyperion-autologging/src/ALHeartbeatType';
+import type {
+  ALSurfaceVisibilityEventBase,
+  ALVisibilitySample,
+} from 'hyperion-autologging/src/ALSurfaceVisibilityContract';
 import type { SurfaceMetadata, SurfaceMetadataValue } from './ALSharedTypes';
 import type { ALSurfaceDataNode } from './ALSurfaceData';
 
@@ -61,6 +65,14 @@ export interface ALSurfaceMutationEventData extends ALLoggableEvent {
   readonly surfaceData: ALSurfaceDataNode;
   readonly mountedDuration?: number;
 }
+
+export type ALSurfaceVisibilityEventData = ALSurfaceVisibilityEventBase<
+  ALSurfaceDataNode,
+  SurfaceMetadataValue
+> & {
+  readonly intersectionEntry: ALVisibilitySample;
+  readonly visibilityBasis: 'geometry';
+};
 
 export interface ALHeartbeatEventData extends ALLoggableEvent {
   readonly event: 'heartbeat';
@@ -124,6 +136,7 @@ export interface ALLegacyReactComponentMountEventData {
 // Type aliases keep the finite event contracts required by Channel.
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
 export type ALModernChannelEventMap = {
+  al_surface_visibility_event: [ALSurfaceVisibilityEventData];
   al_ui_event: [ALUIEventData];
   al_surface_mutation_event: [ALSurfaceMutationEventData];
   al_heartbeat_event: [ALHeartbeatEventData];

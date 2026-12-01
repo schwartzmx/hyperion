@@ -7,6 +7,11 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import type { AutoLoggingChannel } from 'hyperion-autologging/src/ALChannel';
 import type { ALEventFactory } from 'hyperion-autologging/src/ALEventFactory';
+import type { ALSurfaceVisibilityCapability } from 'hyperion-autologging/src/ALSurfaceVisibilityContract';
+import {
+  commitSurfaceVisibility,
+  removeSurfaceVisibility,
+} from './ALSurfaceLifecycle';
 import type { ALReactNativePlugin } from './ALRuntime';
 import { getExplicitText, mergeMetadata } from './ALMetadata';
 import type {
@@ -95,6 +100,7 @@ export function reactNativeSurfaces<
 }
 
 export interface ALSurfaceProps {
+  readonly capability?: ALSurfaceVisibilityCapability;
   readonly children?: React.ReactNode;
   readonly name: string;
   readonly metadata?: SurfaceMetadata;
@@ -117,6 +123,7 @@ interface SurfaceLifecycleState {
 }
 
 export function ALSurface({
+  capability,
   name,
   children,
   metadata,
@@ -240,6 +247,7 @@ export function ALSurface({
               (timestamp - (state.mountTime ?? timestamp)) / 1000,
           });
         }
+        removeSurfaceVisibility(surfaceData);
         unregisterSurfaceData(surfaceData);
         state.mounted = false;
         state.data = undefined;
@@ -264,6 +272,16 @@ export function ALSurface({
       }
     };
   }, [lifecycleSnapshotKey, surfaceData, trackMount]);
+
+  useEffect(() => {
+    if (lifecycleState.current.mounted) {
+      commitSurfaceVisibility(
+        surfaceData,
+        capability?.trackVisibilityThreshold,
+        surfaceRuntime?.mountIndexes.get(surfaceData)
+      );
+    }
+  });
 
   return React.createElement(
     SurfaceContext.Provider,
