@@ -8,6 +8,24 @@ const { rewriteHasteSpecifiers } = mobileDistUtils;
 
 function mobileChunkName(moduleId) {
   const id = moduleId.replaceAll('\\', '/');
+  if (
+    id.includes(
+      '/packages/hyperion-autologging/src/ALSurfaceVisibilityContract.'
+    )
+  )
+    return 'hyperionMobileVisibilityGeometry';
+  if (
+    id.includes(
+      '/packages/hyperion-autologging/src/ALSurfaceVisibilityController.'
+    )
+  )
+    return 'hyperionMobileVisibilityController';
+  if (id.endsWith('/packages/hyperion-react-native/dist/ALSurfaceLifecycle.js'))
+    return 'hyperionMobileReactNativeSurfaceLifecycle';
+  if (
+    id.endsWith('/packages/hyperion-react-native/dist/ALVisibilityBindings.js')
+  )
+    return 'hyperionMobileReactNativeVisibilityBindings';
   if (id.includes('/packages/hyperion-channel/')) {
     return 'hyperionMobileChannel';
   }
@@ -71,6 +89,12 @@ export default defineConfig({
       'packages/hyperion-react-native/dist/runtime.js',
     hyperionMobileReactNativeSurfaces:
       'packages/hyperion-react-native/dist/ALSurface.js',
+    hyperionMobileReactNativeSurfaceVisibility:
+      'packages/hyperion-react-native/dist/ALSurfaceVisibility.js',
+    hyperionMobileReactNativeVisibilityEnvironment:
+      'packages/hyperion-react-native/dist/ALNativeVisibilityEnvironment.js',
+    hyperionMobileReactNativeVisibilityViewport:
+      'packages/hyperion-react-native/dist/ALVisibilityViewport.js',
     hyperionMobileReactNativeUIEvents:
       'packages/hyperion-react-native/dist/ALUIEvents.js',
     hyperionMobileReactNativeLifecycle:

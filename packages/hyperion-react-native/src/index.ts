@@ -86,6 +86,9 @@ export type {
   ReactNativeSurfacesOptions,
 } from './ALSurface';
 export { reactNativeUIEvents } from './ALUIEvents';
+export * from './ALSurfaceVisibility';
+export * from './ALNativeVisibilityEnvironment';
+export * from './ALVisibilityViewport';
 export type { ReactNativeUIEventsOptions } from './ALUIEvents';
 export { logReactErrorBoundary, reactNativeReactErrors } from './ALReactError';
 export type { ALReactErrorInfo, ALReactErrorOptions } from './ALReactError';

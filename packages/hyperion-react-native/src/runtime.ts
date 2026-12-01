@@ -48,6 +48,7 @@ export type {
   ALReactNativeEventMap,
   ALScreenTransitionEventData,
   ALSurfaceMutationEventData,
+  ALSurfaceVisibilityEventData,
   ALTransportEnvelope,
   ALUIEventData,
   RNElementTextSource,

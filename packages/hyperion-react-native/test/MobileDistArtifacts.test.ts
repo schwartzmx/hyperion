@@ -57,6 +57,7 @@ describe('React Native distribution helpers', () => {
     expect(PORTABLE_NATIVE_ALIASES).toEqual(['hyperionMobileReactNative.js']);
     expect(REACT_NATIVE_PLUGIN_ARTIFACTS).toEqual([
       'hyperionMobileReactNativeSurfaces.js',
+      'hyperionMobileReactNativeSurfaceVisibility.js',
       'hyperionMobileReactNativeUIEvents.js',
       'hyperionMobileReactNativeAppLifecycle.js',
       'hyperionMobileReactNativeHeartbeat.js',
@@ -74,11 +75,15 @@ describe('React Native distribution helpers', () => {
       ...REACT_NATIVE_PLUGIN_ARTIFACTS,
       ...REACT_NATIVE_CONVENIENCE_ARTIFACTS,
       'hyperionMobileReactNativeTransport.js',
+      'hyperionMobileReactNativeVisibilityEnvironment.js',
+      'hyperionMobileReactNativeVisibilityViewport.js',
     ]);
     expect(REACT_NATIVE_MODERN_ENTRIES).toEqual([
       'hyperionMobileReactNativeRuntime.js',
       ...REACT_NATIVE_PLUGIN_ARTIFACTS,
       'hyperionMobileReactNativeTransport.js',
+      'hyperionMobileReactNativeVisibilityEnvironment.js',
+      'hyperionMobileReactNativeVisibilityViewport.js',
     ]);
   });
 
@@ -195,6 +200,9 @@ describe('React Native distribution helpers', () => {
     const splitEntries = [
       './runtime',
       './surfaces',
+      './surface-visibility',
+      './native-visibility',
+      './visibility-viewport',
       './ui-events',
       './lifecycle',
       './app-lifecycle',

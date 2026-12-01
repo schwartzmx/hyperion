@@ -11,6 +11,7 @@ const NATIVE_ONLY_ARTIFACTS = Object.freeze([
 const PORTABLE_NATIVE_ALIASES = Object.freeze(['hyperionMobileReactNative.js']);
 const REACT_NATIVE_PLUGIN_ARTIFACTS = Object.freeze([
   'hyperionMobileReactNativeSurfaces.js',
+  'hyperionMobileReactNativeSurfaceVisibility.js',
   'hyperionMobileReactNativeUIEvents.js',
   'hyperionMobileReactNativeAppLifecycle.js',
   'hyperionMobileReactNativeHeartbeat.js',
@@ -28,11 +29,15 @@ const REACT_NATIVE_PORTABLE_ENTRIES = Object.freeze([
   ...REACT_NATIVE_PLUGIN_ARTIFACTS,
   ...REACT_NATIVE_CONVENIENCE_ARTIFACTS,
   'hyperionMobileReactNativeTransport.js',
+  'hyperionMobileReactNativeVisibilityEnvironment.js',
+  'hyperionMobileReactNativeVisibilityViewport.js',
 ]);
 const REACT_NATIVE_MODERN_ENTRIES = Object.freeze([
   'hyperionMobileReactNativeRuntime.js',
   ...REACT_NATIVE_PLUGIN_ARTIFACTS,
   'hyperionMobileReactNativeTransport.js',
+  'hyperionMobileReactNativeVisibilityEnvironment.js',
+  'hyperionMobileReactNativeVisibilityViewport.js',
 ]);
 const LEGACY_RUNTIME_INSTALLER_ARTIFACT =
   'hyperionMobileReactNativeLegacyRuntimeInstaller.js';

@@ -50,12 +50,24 @@ import Surfaces, {
   reactNativeSurfaces,
 } from '../src/surfaces';
 import UIEvents, { reactNativeUIEvents } from '../src/ui-events';
+import Visibility, {
+  reactNativeSurfaceVisibility,
+} from '../src/ALSurfaceVisibility';
+import NativeVisibility, {
+  createNativeVisibilityEnvironment,
+} from '../src/ALNativeVisibilityEnvironment';
+import VisibilityViewport, {
+  useALVisibilityViewport,
+} from '../src/ALVisibilityViewport';
 
 describe('React Native capability entries', () => {
   afterEach(() => AutoLogging.dispose());
 
   test('preserve the root and complete plugin-barrel exports', () => {
     expect(Root.reactNativeSurfaces).toBe(reactNativeSurfaces);
+    expect(Root.reactNativeSurfaceVisibility).toBe(
+      reactNativeSurfaceVisibility
+    );
     expect(Root.reactNativeUIEvents).toBe(reactNativeUIEvents);
     expect(Root.reactNativeAppLifecycle).toBe(reactNativeAppLifecycle);
     expect(Root.reactNativeHeartbeat).toBe(reactNativeHeartbeat);
@@ -77,6 +89,15 @@ describe('React Native capability entries', () => {
 
   test('provides default conditional-loader exports without changing named exports', () => {
     expect(Runtime).toBe(AutoLogging);
+    expect(Visibility.reactNativeSurfaceVisibility).toBe(
+      reactNativeSurfaceVisibility
+    );
+    expect(NativeVisibility.createNativeVisibilityEnvironment).toBe(
+      createNativeVisibilityEnvironment
+    );
+    expect(VisibilityViewport.useALVisibilityViewport).toBe(
+      useALVisibilityViewport
+    );
     expect(Surfaces.reactNativeSurfaces).toBe(reactNativeSurfaces);
     expect(UIEvents.reactNativeUIEvents).toBe(reactNativeUIEvents);
     expect(Lifecycle.reactNativeAppLifecycle).toBe(reactNativeAppLifecycle);

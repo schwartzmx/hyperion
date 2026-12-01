@@ -13,5 +13,8 @@ export * from './ALListViewability';
 export * from './ALReactError';
 export * from './ALScreen';
 export * from './ALSurface';
+export * from './ALSurfaceVisibility';
+export * from './ALNativeVisibilityEnvironment';
+export * from './ALVisibilityViewport';
 export { createTransportEnvelope, getMobileEventContext } from './ALTransport';
 export * from './ALUIEvents';

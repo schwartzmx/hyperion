@@ -40,6 +40,18 @@
       "types": "./dist/ALSurface.d.ts",
       "default": "./dist/ALSurface.js"
     },
+    "./surface-visibility": {
+      "types": "./dist/ALSurfaceVisibility.d.ts",
+      "default": "./dist/ALSurfaceVisibility.js"
+    },
+    "./native-visibility": {
+      "types": "./dist/ALNativeVisibilityEnvironment.d.ts",
+      "default": "./dist/ALNativeVisibilityEnvironment.js"
+    },
+    "./visibility-viewport": {
+      "types": "./dist/ALVisibilityViewport.d.ts",
+      "default": "./dist/ALVisibilityViewport.js"
+    },
     "./ui-events": {
       "types": "./dist/ALUIEvents.d.ts",
       "default": "./dist/ALUIEvents.js"
@@ -93,7 +105,8 @@
     "watch": "npm run build -- --watch",
     "start": "npm run watch",
     "test": "npm run build && jest",
-    "benchmark:runtime": "HYPERION_RUNTIME_BENCHMARK=1 node --expose-gc ../../node_modules/jest/bin/jest.js --watchman=false --runInBand --coverage=false --runTestsByPath test/RuntimeBenchmark.test.ts"
+    "benchmark:runtime": "HYPERION_RUNTIME_BENCHMARK=1 node --expose-gc ../../node_modules/jest/bin/jest.js --watchman=false --runInBand --coverage=false --runTestsByPath test/RuntimeBenchmark.test.ts",
+    "benchmark:visibility": "HYPERION_RUNTIME_BENCHMARK=1 node --expose-gc ../../node_modules/jest/bin/jest.js --watchman=false --runInBand --coverage=false --runTestsByPath test/VisibilityBenchmark.test.ts"
   },
   "workspaces": [
     "../hyperion-autologging",
